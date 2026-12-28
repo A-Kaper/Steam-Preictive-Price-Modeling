@@ -1,0 +1,523 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+
+\documentclass[
+  12pt]{article}
+\usepackage{url}
+\usepackage{setspace}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\usepackage{tabularx, booktabs}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math}
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\usepackage{xltabular}
+\ifPDFTeX\else  
+    % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\setcounter{secnumdepth}{5}
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+
+\addtolength{\oddsidemargin}{-.5in}%
+\addtolength{\evensidemargin}{-.1in}%
+\addtolength{\textwidth}{1in}%
+\addtolength{\textheight}{1.7in}%
+\addtolength{\topmargin}{-1in}
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+
+
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage[]{natbib}
+\bibliographystyle{agsm}
+\usepackage{bookmark}
+
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same} % disable monospaced font for URLs
+\hypersetup{
+  pdftitle={Title},
+  pdfauthor={Test},
+  pdfkeywords={3 to 6 keywords, that do not appear in the title},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+
+
+
+\newcommand{\anon}{1}
+
+%set the key \texttt{anon} to ``0'' to hide the authors and acknowledgements,
+%  producing the required anonymized version. 
+%Set the key \texttt{anon} to ``1'' to produce the manuscript with author details and
+% acknowledgments. 
+\doublespacing
+\begin{document}
+
+
+\def\spacingset#1{\renewcommand{\baselinestretch}%
+{#1}\small\normalsize} \spacingset{1}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\if1\anon
+{
+  \title{On Predicting Video Game Release Prices Distributed on Steam}
+  \maketitle
+} \fi
+
+\if0\anon
+{
+  \bigskip
+  \bigskip
+  \bigskip
+  \begin{center}
+    {\LARGE\bf Title}
+\end{center}
+  \medskip
+} \fi
+
+\bigskip
+\begin{abstract}
+In this report, we aim to present a predictive model for video game launch prices as presented on Steam, which contains $154,311$ where roughly $19.13\%$ are free. The dataset contains $21$ total predictors ($13$ quantitative and $8$ categorical) where we will present justifications for the addition and removal of certain predictors. After such additions, removals, and encoding categorical variables into distinct categories we arrive at $p = 135$ predictors. We split the data with a $75/25$ train-test split and fit the following models: multiple linear regression, ridge regression, LASSO regression, principal component regression random forests, bagging, and a 4-layer neural network. In the interest of picking a predictive model, we select the random forest as the best model to predict launch prices with a root mean square error (RMSE) of $\mathdollar6.83$. 
+\end{abstract}
+
+\noindent 
+{\it Keywords}: Video Game Pricing, Regression, Neural networks, Tree-based methods
+\vfill 
+
+\newpage 
+\spacingset{1.8}
+
+\section{Introduction \& Problem Statement}
+Steam is a digital video game distribution service developed by video game studio Valve. It is one of the most influential video game distribution platforms in the world, and serves as a cornerstone for the broader gaming community. Thus, many people in the community buy video games through Steam. The pricing of such games serves as delicate problem for many video game studios. As opposed to physical goods, digital titles on Steam have miniscule distribution costs, allowing studios to set prices ranging from as low as under $\mathdollar1$ to exceeding $\mathdollar100$. As such, many smaller video game studios face the problem of finding a fair launch price of their game relative to the rest of the market. On one hand, small studios prefer to have their game to be accessible (from a price perspective) to a wide variety of people so their game can reach a wider community. Conversely, those developing the game need the sales to support themselves and their business. Thus, it is critical for small studios to find a balance between what price is comparable to similar games. We define ``similar games'' to mean sharing attributes such as genre, operating system availability, number of supported languages, and other attributes such as achievements, cloud saving, and cross-platform functionality. For the purposes of this report, we restrict ourselves to games that are not free. The reason for such a restriction is free-to-play games (i.e., \verb|price| = $\mathdollar0$) operate under fundamentally different revenue-generating mechanisms (e.g., micro-transactions and advertisement-supported revenue), where further analysis into the individual games is warranted for accurate prediction which is beyond the scope of this report and dataset. 
+
+Moreover, for the purposes of this problem, we place a larger emphasis on prediction rather than interpretation. This allows us to be more open to more flexible models that may be dismissed in other situations because they are not interpretable. It should also be noted that the original dataset contains a few predictors that are recorded after the game's release, whereas our problem is only concerned about attributes of the game that are determined before the game is released. We expand upon this point in \textbf{Section 3}. The dataset itself is sourced from Sidorowicz (2026) and is publicly available on Kaggle (see the Data Availability Statement). It should be noted that the dataset is regularly updated and readers should be aware that the version of the dataset used in this analysis was last updated to include games released in June, 2026. Thus, the reader may find the updated dataset has more than $n = 154,311$ games. 
+	
+As for the other sections, \textbf{Section 2} addresses the statistical formulation of our problem. \textbf{Section 3} describes the data preprocessing required to extract the information we need for this problem. \textbf{Section 4} presents the exploratory data analysis performed on the dataset. We note that most of this analysis was conducted after preprocessing the dataset as opposed to on the unprocessed dataset. The only part that we include before the pre-processing is the price distribution of the games before and after the removal of free games. \textbf{Section 5} describes the various methods we employ to model the launch price, including the $10$-fold cross-validation we used to find tuning parameters for models that require them. \textbf{Section 6} details the results and analysis of the various models we fit on the data, as well as the limitations of our analysis and overall methodology. When determining which model is the most appropriate for solving this problem we present the RMSE as our quantitative performance metric. 
+\section{Statistical Formulation}
+Let $Y_i \in \mathbb{R}_{>0}$ denote the launch price of game $i \in \{1, \ldots, n\}$ and let $x_i = (x_{i1}, x_{i2}, \ldots, x_{ip})^T \in \mathbb{R}^p$ be the vector of $p$ predictors which include numeric, boolean, and one-hot encoded predictors. Under the general statistical learning framework for regression (James et al. 2023), we wish to fit the following model: 
+\begin{align}
+  &\hat{Y} = \hat{f}^*(X) + \varepsilon \\ 
+  &\hat{f}^* = \arg\min_{\hat{f} \in \mathcal{M}}\left(\text{Bias}^2[\hat{f}(X)] + \text{Var}[\hat{f}(X)] + \text{Var}(\varepsilon)\right)
+\end{align}
+where $\mathcal{M}$ is the set of models we wish to fit and $\varepsilon$ represents the pricing noise of the video game market on Steam that may be come from factors that are not observed (e.g., publisher/developer reputation, positive anticipation for a game on social media, etc). The performance metric of choice is the root mean square error on the test set given by
+\[
+\text{RMSE} = \sqrt{\frac{1}{n_{\text{test}}}\sum_{i = 1}^{n_{\text{test}}}(y_i - \hat{y_i})^2}.
+\]
+where we use a $75/25$ training-test split so $n_{\text{test}}$ is the size of the test set. Specific mathematical formulations for the models are presented in \textbf{Section 5}. We employ $10$-fold cross-validation for every tuning parameter on the training set. We select the parameters that minimize the cross-validation root mean square error (note that minimizing the cross-validation mean square error is also equivalent).
+\section{Data Preprocessing}
+The original dataset contains $n = 154,311$ and the table below contains the columns in the dataset that can be used in our analysis. 
+\begin{table}[htbp]
+  \centering
+  \caption{Practical Columns in Sidorowicz (2026) Dataset}
+  \begin{tabular}{c|c|c}
+    \toprule
+    \verb|release_date| & \verb|price| & \verb|estimated_owners| \\ \verb|genres| & \verb|categories| & \verb|tags| \\ \verb|positive| & \verb|negative| & \verb|recommendations| \\ \verb|peak_ccu| & \verb|metacritic_score| & \verb|user_score| \\ \verb|average_playtime_forever| & \verb|median_playtime_forever| & \verb|average_playtime_2weeks| \\ \verb|median_playtime_2weeks| & \verb|achievements| & \verb|dlc_count| \\ \verb|supported_languages| & \verb|full_audio_languages| & \verb|windows| \\ \verb|mac| & \verb|linux| & \phantom{.}\\ 
+    \bottomrule
+  \end{tabular} 
+\end{table}
+Note that we exclude extraneous information such as \verb|app_id| (Steam's unique identifier for games), the game's name, \verb|price_status| (whether or not a game is free), \verb|developers|, \verb|publishers|, descriptions of the game, header images, and screenshots of the game. Additionally, since we are interested in the attributes of the game prior to the release, we ignore the following columns which contain data that is only available after the game is released: 
+\begin{itemize}
+  \item \verb|estimated_owners|: In Sidorowicz (2026), the \verb|estimated_users| is computed through analysis provided by SteamSpy, an independent and reputable dataset in the community. We choose to remove this column because the estimated users is partially computed through the number of players who have recently played the game, which is not determined before the game's launch.
+  \item \verb|tags|: On Steam, \verb|tags| are user-applied labels to games that go beyond \verb|categories| and \verb|genres| (which are defined via Steam and the developers of the game). Since these tags are user-applied, they can only be applied after the game has launched while \verb|categories| and \verb|genres| are kept because they are defined beforehand.
+  \item \verb|positive|, \verb|negative|, \verb|recommendations|: These metrics measure the raw number of positive reviews, negative reviews, and recommendations, respectively. These numbers are provided by the owners of the games, and so are only available after the game is released.
+  \item \verb|peak_ccu|: This column provides the maximum number of concurrent users that were playing the game at a single point in time. This information can clearly only be provided after the game is launched. 
+  \item \verb|metacritic_score|, \verb|user_score|: While scores from Metacritic can come before a game's launch (e.g., from professional video game critics who receive early access), these scores often change because scores from everyday users submitted to Metacritic are also factored into the final score when the game is launched. Thus, the final Metacritic scores appearing in the dataset are influenced by user scores, which is only available after the game is released. Similarly, \verb|user_score| is simply the ratio of \verb|positive| and the total user reviews (i.e., \verb|positive| $+$ \verb|negative|), expressed as a percentage. Clearly this information is only available after launch. 
+  \item \verb|average_playtime_forever|, \verb|median_playtime_forever|, \verb|average_playtime_2weeks|, \verb|median_playtime_2weeks|: These variables measure the total and median playtime since the game was launched (for those with the \verb|forever| designator) and in the past $2$ weeks from when the dataset was updated (for those with the \verb|2weeks| designator). It is clear that this data can only be available after the game is launched.  
+\end{itemize}
+This leaves us with the table below with relevant predictors and their context definitions (we modify and add some predictors with appropriate justification). The text in the table is shrunk to avoid an overly-long table spanning multiple pages. 
+
+{\scriptsize
+\begin{xltabular}{\textwidth}{l l >{\raggedright\arraybackslash}X}
+  \caption{Relevant Predictors and Definitions} \label{tab:predictors} \\
+  \toprule
+  Predictor Name & Type & Context Definition \\ 
+  \midrule
+  \endfirsthead
+
+  \multicolumn{3}{c}{\tablename\ \thetable\ -- \textit{Continued from previous page}} \\
+  \toprule
+  Predictor Name & Type & Context Definition \\ 
+  \midrule
+  \endhead
+
+  \midrule
+  \multicolumn{3}{r}{\textit{Continued on next page}} \\
+  \endfoot
+
+  \bottomrule
+  \endlastfoot
+
+  \texttt{categories} & Categorical & These convey technical information about the game such as the modality (i.e., single or multi-player), hardware functionality (e.g., split-screen functionality, virtual reality compatible, controller support, etc.), and Steam-exclusive features (e.g., family sharing, Steam trading cards, Steam cloud compatibility, etc.). \\[4pt]
+  
+  \texttt{genres} & Categorical & These labels convey information about the composition of the game and most games are classified under multiple genres. For example, Risky Floors is part of the action, adventure, casual, indie, RPG (role-playing game), and strategy genres. \\[4pt]
+  
+  \texttt{release\_date} & Numeric (discrete) & We changed this predictor to be the number of days since the oldest game released on Steam. The oldest game is Carmageddon Max Pack which was released on June 30, 1997. \\[4pt]
+  
+  \texttt{achievements} & Numeric (discrete) & This is simply the number of achievements a player can earn in a game. Games that do not have an achievement system are automatically marked as having $0$ achievements. \\[4pt]
+  
+  \texttt{dlc\_count} & Numeric (discrete) & Downloadable content (DLC) is additional content created for a game that is already released. Note that this is content created by the developers and is usually not free as opposed to a ``mod'', which is player-created additional content created for a game that is free. \\[4pt]
+  
+  \texttt{windows} & Categorical (binary) & A True/False binary predictor for whether or not a game is available on the Windows operating system. \\[4pt]
+  
+  \texttt{mac} & Categorical (binary) & A True/False binary predictor for whether or not a game is available on macOS. \\[4pt]
+  
+  \texttt{linux} & Categorical (binary) & A True/False binary predictor for whether or not a game is available on Linux. \\[4pt]
+  
+  \texttt{has\_external\_website} & Categorical (binary) & A True/False binary predictor for whether or not a game has a dedicated website (e.g., \href{https://www.totalwar.com/games/total-war-warhammer-iii}{Total War: Warhammer III}). \\[4pt]
+  
+  \texttt{has\_support\_url} & Categorical (binary) & A True/False binary predictor for whether or not a game has a dedicated support page that allows users to submit problems the are having with the game. \\[4pt]
+  
+  \texttt{has\_support\_email} & Categorical (binary) & A True/False binary predictor for whether or not a game has a dedicated support email. \\[4pt]
+  
+  \texttt{num\_supported\_languages} & Numeric (discrete) & The number of languages a game's written content has been translated in. \\[4pt]
+  
+  \texttt{num\_full\_audio\_languages} & Numeric (discrete) & The number of languages a game's dialogue/spoken content has been translated in (if applicable). \\
+\end{xltabular}
+}
+Note that we change the \verb|release_date| definition while still keeping its intent. We will refer to this transformed predictor as \verb|days_since_first_release|. The modified definition still represents the passage of time in the video game market which may influence the price of games. It is important that the reader realize a game can be older than Steam itself. For example, one of Valve's games, Half-Life was released on November 19, 1998 while Steam itself was launched in 2003 (Sidorowicz 2026). The release dates in the dataset do not necessarily reflect the release date on Steam, though the two often overlap. This discrepancy reflects the fact that some games are ported over to Steam after they have been released on alternative markets. Additionally, we keep the \verb|dlc_count| predictor because developers often plan ahead with how many DLCs they wish to release, even while developing the game. From here, we concern ourselves with data itself. 
+
+Because the scope of our problem only includes games that are not free, we remove all free games from the dataset as well as games where the price is missing (since we cannot use that data to train or test the models we fit). Note that roughly $19.13\%$ of the games in the original dataset are free, and we exclude games where \verb|price|$> \mathdollar100$ because that is more than 6 standard deviations from the mean when considering both free and paid games. We choose are more relaxed criteria for defining an outliers (summary statistics to be presented in the next section) because a game being released at $\mathdollar100$ is sensible. This leaves us with $n = 121,595$ paid titles within the scope of the analysis. 
+
+\subsection{Missing Predictor Data}
+After trimming the price data, we have the following missing data metrics for the relevant predictors: 
+\begin{table}[h]
+  \centering 
+  \caption{Prevalence of Missing Data}
+  \begin{tabular}{c|c|c}
+    \toprule
+    \textbf{Predictor} & \textbf{Missing Entries} & \textbf{Percentage of Trimmed Dataset} \\ 
+    \midrule
+    \verb|categories| & $670$ & $0.55\%$ \\ 
+    \verb|genres| & $88$ & $0.07\%$ \\  
+    \verb|release_date| & $1$ & $<0.01\%$ \\ 
+    \bottomrule
+  \end{tabular}
+\end{table}
+The missing categories and genres are easily handled via the encoding mentioned in the next subsection. The missing release date is imputed with the median of the number of days since the first release in the training set. This ensures that we can properly train or test on that data point. 
+\subsection{Categorical Encoding}
+For the categories and genres of the games, we rely on one-hot encoding to represent the various labels. Mathematically, for a given category or genre $x_i$, we have 
+\[
+x_i = \begin{cases}
+  0, &  \text{$x_i$ does not belong to category/genre $i$.}\\ 
+  1, & \text{$x_i$ belongs to category/genre $i$.}
+\end{cases}.
+\]
+Note that the subscript $i$ does not prescribe an artificial order on the genres and categories, as the one-hot encoding only results in the value of $x_i$ being $1$ or $0$. 
+\section{Exploratory Analysis}
+Exploratory analysis of the distribution of prices immediately reveals that paid Steam game prices in this sample are right-skewed. The following table presents the summary statistics for the numeric predictors and price: 
+\begin{table}[h]
+  \centering 
+  \caption{Summary Statistics for Numeric Predictors}
+  \begin{tabular}{c|c|c|c|c}
+    \toprule
+    Name & Mean & Standard Deviation & Median & Maximum \\ 
+    \midrule 
+    Price (all games) & $7.38$ & $14.31$ & $4.99$ & $1,900$ \\
+    Price (no free games) & $8.67$ & $9.06$ & $5.99$ & $100$\\ 
+    \verb|days_since_first_release| & $9,270.42$ & $1,300.32$ & $9,634$ & $10,746$ \\ 
+    \verb|dlc_count| & $0.46$ & $7.87$ & $0$ & $1,085$ \\ 
+    \verb|achievements|& $20.49$ & $148.98$ & $8$ & $10,979$\\ 
+    \verb|num_supported_languages| & $5.63$ & $13.38$ & $1$ & $103$ \\ 
+    \verb|num_full_audio_languages| & $1.17$ & $8.66$ & $0$ & $103$\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+Even if we remove games that are above the $99$th percentile ($49.99$), there is still a serious degree of right-skew as seen in the price distribution (see Figures $1$ and $2$). We also include the log-transformed price where, for $P$ being the price of a game, we construct the mapping $g: P \mapsto \log(P + 1)$. The logarithm-transformed price distributions closer resembles a Gaussian distribution but there are many spikes that may be due to prices clustering around amounts ending in $.99$ (e.g., $\mathdollar19.99$, $\mathdollar9.99$, etc.). This price clustering is also a characteristic of the non-logarithm-transformed distribution, but the spikes in the distribution are more prevalent in the transformed distribution. 
+
+\begin{figure}[h]
+  \centering 
+  \includegraphics{PriceDistributionBefore.png}
+  \caption{Price Distributions with Free Games Included}
+\end{figure}
+
+\begin{figure}[h]
+  \centering 
+  \includegraphics{PriceDistribution.png}
+  \caption{Price Distributions with No Free Games Included}
+\end{figure}
+From the distributions, it is clear that the skew remains when removing the free games. Next, we present the correlation matrix for the numeric predictors. As seen in Figure $3$, it is clear that there is one instance of multicollinearity in the predictors. 
+
+\begin{figure}[h]
+  \centering
+  \includegraphics{CorrelationMatrix.png}
+  \caption{Correlation Matrix for Numeric Predictors}
+\end{figure}
+
+In particular, there is strong multicollinearity between \verb|num_supported_languages| and \verb|num_full_audio_languages|. To some extent, this is expected because one could imagine that if a studio has the capability to translate the text in their game, they may also have the resources to translate the audio in the game as well (especially with larger studios that are part of larger entertainment conglomerates). We also note the lack of strong correlation between any of the predictor variables and the price. This result implies that, if there is any correlation between any of the predictors and price, it must come from the categorical variables. Overall, given the right skew in the price distribution and the multicollinearity between the language counts, we expect the more interpretable models (e.g., multiple linear regression) to do worse than the more flexible models. 
+
+\section{Methodology and Models}
+As stated in the other sections, before fitting the models, we split the preprocessed dataset into a $75/25$ training-test split. We fit the models on the training set and evaluate the RMSE on the test set. Note that in \textbf{Section 3}, the only missing datapoint that needed to be imputed is the missing date of release for a single game which we impute with the median of the training set. For models that required tuning parameters, we employ $10$-fold cross-validation on the training set. Recall that our model evaluation metric is RMSE: 
+\[
+\text{RMSE} = \frac{1}{n_{\text{test}}}\sum_{i = 1}^{n_{\text{test}}}(y_i - \hat{y_i})^2
+\]
+where $n_{test} = 30,399$. We choose RMSE because we want to more heavily penalize pricing errors. However, we will also include the mean absolute error (MAE) metric since it is less sensitive to outliers (James et al. 2023). We now proceed with summarizing the models we wish to fit. For each model, we will discuss its formulation and what tuning parameters we needed (all chosen through $10$-fold cross-validation to remain consistent). The specific numeric values chosen for the tuning parameters are detailed in \textbf{Section 6}. We define our null model to be the model that merely predicts the mean of the price distribution. This model serves as our benchmark for other models. 
+
+\subsection{Multiple Least Squares}
+Multiple linear regression is simply an additive linear combination of the predictors
+\[
+\hat{f}_{\text{MLR}}(x_i) = \hat{\beta_0} + \sum_{j = 1}^{p}\hat{\beta_j}x_{ij}.
+\]
+Note that there are no tuning parameters, but what changes the model is what predictors are included (James et al. 2023). We implement forward stepwise selection to see what models are selected. 
+\subsection{Ridge Regression}
+Ridge regression is similar to multiple linear regression. However, instead of the $\beta_j$'s being determined by the solution to the least squares problem, we include a shrinkage penalty to the residual sum of squares. Thus, the ridge regression coefficients $\hat{\beta}^R$ minimize 
+\[
+\sum_{i = 1}^{n}\left(y_i - \beta_0 - \sum_{j = 1}^{p}\beta_jx_{ij}\right)^2 + \lambda_R \sum_{j = 1}^{p} \beta_j^2
+\]
+where $\lambda_R \geq 0$ is the shrinkage penalty. As $\lambda_R$ increases, the coefficients $\hat{\beta}_i$ are shrunk toward zero (but are not exactly zero). We select the optimal $\lambda_R$ through cross-validation (James et al. 2023).
+\subsection{LASSO Regression}
+LASSO is similar to ridge regression in that we have a penalty term, but instead the LASSO regression coefficients $\hat{\beta}^L$ minimize
+\[
+\sum_{i = 1}^{n}\left(y_i - \beta_0 - \sum_{j = 1}^{p} \beta_j x_{ij}\right)^2 + \lambda_L \sum_{j = 1}^{p}|\beta_j|
+\]
+where $\lambda_L \geq 0$ can force the coefficients to be exactly $0$ due to the fact that LASSO uses an $L_1$ penalty while ridge uses an $L_2$ penalty. Because of this feature, we also include how many non-zero predictors we have at the end of LASSO regression in our analysis and the ideal $\lambda_L$ (chosen through cross-validation) (James et al. 2026).
+\subsection{Bagging}
+Rather than using a single pruned regression tree to partition the predictor space (which yields high variance, especially when using recursive binary splitting), bagging reduces the variance by drawing $B$ (must be sufficiently large) bootstrap samples from the training data. Note that the individual trees in bagging are still grown using recursive binary splitting (i.e., each split is greedy in finding the largest reduction in the residual sum of squares). We then grow individual regression trees $\hat{f}^{*b}(x)$ on each resample with all $p$ predictors. We then average each of the tree's predictions
+\[
+\hat{f}_{\text{bag}}(x) = \frac{1}{B}\sum_{b = 1}^{B}\hat{f}^{*b}(x).
+\] 
+The one tuning parameter we have is the minimum number of observations allowed per terminal node in the trees (James et al. 2023). For our purposes, we let $B = 100$.  
+\subsection{Random Forests}
+Since bagged trees can become highly correlated, which limits how much the variance can be reduced. Thus, we can restrict each tree split to $m$ predictors where $m < p$. This helps de-correlate the bagged trees. The maximum depth and minimal number of trees are tuned via cross-validation. Overall, the random forests model is similar to bagging, except with the added restriction of how man predictors are allowed to be considered at each split (James et al. 2023).
+\subsection{4-Layer Neural Network}
+A 4-layer neural network is implemented via PyTorch. The network applies four hidden layers to an input vector $\tilde{x} \in \mathbb{R}^p$ ($\tilde{x}$ is standardized). Qualitatively, $\tilde{x}$ represents the attributes of a single game. We plug this into 
+\[
+h^{(\ell)} = \text{Dropout}_{d_\ell}\left(\sigma(\text{BatchNorm}(W^{(\ell)}h^{(\ell - 1)}) + b^{(\ell)})\right)
+\]
+for $\ell = 1, 2, 3, 4$ (representing the $4$ layers) where $h^{(0)} = \tilde{x}$. Note that $W^{(\ell)}$ represents the learned weights and $b^{(\ell)}$ is the corresponding vias vector. Moreover, $\sigma$ is a non-linear activation function so the whole network does not turn into linear regression. The tuning parameters here are the weight decay (a penalty on the weights), the learning rate (how much the weights are allowed to update per epoch), the optimal number of epochs (how many times the model can go over the dataset), the fraction of nodes disabled per hidden layer (the Dropout part of the equation above), and the number of nodes per hidden layer (James et al. 2023). 
+\section{Analysis}
+\subsection{General Results}
+We first present a table containing a summary of each model's performance
+\begin{table}[h]
+  \centering 
+  \caption{Summary of Model Performance}
+  \begin{tabular}{c|c|c|c}
+    \toprule
+    Name & Tuning Parameters & RMSE & MAE \\ 
+    \midrule 
+    Null model & N/A & $8.86$ & $5.86$ \\ 
+    Multiple Linear Regression (Full Model) & N/A & $7.88$ & $5$ \\ 
+    Multiple Linear Regression (Stepwise Selection) & N/A & $7.88$ & $5.01$ \\  
+    Ridge Regression & $\lambda_R = 1,425.10$ & $7.88$ & $5$ \\ 
+    LASSO Regression & $\lambda_L = 0.0062$ & $7.88$ & $5$ \\ 
+    Principal Component Regression & $M = 80$ & $7.88$ & $5.00$ \\ 
+    Bagging & $n_{\text{term}} = 5$ & $6.87$ & $4.31$ \\ 
+    Random Forest & $d = 20$, $m = 0.5p$ & $6.84$ & $4.30$ \\ 
+    Neural Network & (See below) & $7.05$ & $4.41$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+Where $n_{\text{term}}$ denotes the optimal minimum number of observations per terminal node for the trees, $d$ denotes the optimal maximum depth for the trees in the random forest, and $m$ represents the optimal number of predictors the random forest is allowed to consider at each split for the individual trees. In the LASSO regression, the optimal $\lambda$ zeroes-out $12$ of the $135$ predictors. In stepwise selection for the multiple linear regression, only $73$ of the $135$ predictors are chosen. We find this result to be particularly interesting since the LASSO regression and reduced multiple linear regression perform similarly, yet one contains far fewer predictors than the other. For the neural network, we have the following tuning parameters: 
+\begin{itemize}
+  \item \textbf{Nodes per hidden layer}: $(256, 128, 64, 32)$. That is, there are $256$ nodes in the first hidden layer, $128$ in the second, $64$ in the third, and $32$ in the fourth. 
+  \item \textbf{Dropout fractions}: $(0.3, 0.25, 0.2, 0.1)$. That is, $30\%$ of the $256$ nodes in the first layer are dropped per training batch, $25\%$ in the second layer, $20\%$ in the third layer, and $10\%$ in the fourth layer. 
+  \item \textbf{Learning rate, weight decay, epochs (respectively)}: $0.002$, $0.01$, $37$ 
+\end{itemize}
+\subsection{Interpretation}
+While the primary goal of this problem is prediction, we comment on results that come out of the multiple linear regressions since those yield concrete interpretations. In the interest of brevity, we only present the relevant metrics for a few of the predictors. We present three tables for some of the predictors in the models (for LASSO, we present the top $10$ predictors ranked by magnitude of coefficients).
+\begin{table}[h]
+  \centering 
+  \caption{Abridged Predictor Results for Full Multiple Linear Regression}
+  \begin{tabular}{c|c|c|c|c} 
+    \toprule
+    Name & Estimate $(\hat{\beta_j})$ & Standard Error & $p$-value & VIF\\ 
+    \midrule
+    Intercept & $11.0949$ & $1.537$ & $0.000$ & N/A \\ 
+    \verb|num_supported_languages| & $0.0152$ & $0.003$ & $0.000$ & $1.6212$ \\ 
+    \verb|num_full_audio_languages| & $-0.0214$ & $0.004$ & $0.000$ & $1.6153$ \\ 
+    \verb|has_support_url| & $0.4841$ & $0.065$ & $0.000$ & $1.4652$ \\ 
+    \verb|mac| & $0.4703$ & $0.084$ & $0.000$ & $1.4286$ \\ 
+    \verb|has_external website| & $2.1643$ & $0.066$ & $0.000$ & $1.3961$ \\ 
+    \verb|linux| & $-0.8108$ & $0.092$ & $0.000$ & $1.3918$ \\ 
+    \verb|has_support_email| & $-1.8257$ & $0.090$ & $0.000$ & $1.1443$ \\ 
+    \verb|days_since_first_release| & $0.0006$ & $2.6\cdot10^{-5}$ & $0.000$ & $1.0952$\\
+    \verb|achievements| & $0.0007$ & $0.000$ & $0.000$ & $1.0048$ \\
+    \verb|dlc_count| & $0.1007$ & $0.004$ & $0.000$ & $1.0054$ \\ 
+    \bottomrule
+  \end{tabular}
+\end{table}
+\begin{table}[h]
+  \centering 
+  \caption{Abridged Predictor Results for Forward Stepwise Selection Multiple Linear Regression}
+  \begin{tabular}{c|c|c|c|c}
+    \toprule 
+    Name & Estimate $(\hat{\beta_j})$ & Standard Error & $p$-value & VIF \\
+    \midrule 
+    Intercept & $12.1721$ & $0.431$ & $0.000$ & N/A \\ 
+    \verb|num_supported_languages| & $0.0154$ & $0.003$ & $0.000$ & $1.6842$ \\ 
+    \verb|num_full_audio_languages| & $-0.0217$ & $0.004$ & $0.000$ & $1.6385$ \\ 
+    \verb|has_support_url| & $0.4871$ & $0.065$ & $0.000$ & $1.4812$ \\ 
+    \verb|mac| & $0.4682$ & $0.084$ & $0.000$ & $1.4708$ \\ 
+    \verb|has_external_website| & $2.1645$ & $0.066$ & $0.000$ & $1.4652$ \\ 
+    \verb|linux| & $-0.8207$ & $0.092$ & $0.000$ & $1.4343$ \\ 
+    \verb|has_support_email| & $-1.8286$ & $0.090$ & $0.000$ & $1.1689$ \\ 
+    \verb|days_since_first_release| & $0.0006$ & $2.56 \cdot 10^{-5}$ & $0.000$ & $1.5626$ \\ 
+    \verb|achievements| & $0.0007$ & $0.000$ & $0.000$ & $1.0197$ \\
+    \verb|dlc_count| & $0.1008$ & $0.004$ & $0.000$ & $1.0404$ \\ 
+    \bottomrule
+  \end{tabular}
+\end{table}
+\begin{table}[h]
+  \centering 
+  \caption{Top $10$ Predictors in LASSO Regression}
+  \begin{tabular}{c|c}
+    \toprule 
+    Name & Coefficient (standardized) \\ 
+    \midrule
+    \verb|genre_Indie| & $-1.525$ \\ 
+    \verb|cat_Family_Sharing| & $-1.072$ \\ 
+    \verb|has_external_website| & $1.060$ \\ 
+    \verb|cat_Steam_Trading_Cards| & $0.931$ \\ 
+    \verb|genre_Casual| & $-0.926$ \\ 
+    \verb|cat_Steam_Cloud| & $0.923$ \\ 
+    \verb|days_since_first_release| & $0.765$ \\ 
+    \verb|genre_Utilities| & $-0.682$ \\
+    \verb|cat_Full_controller_support| & $0.667$ \\ 
+    \verb|dlc_count| & $0.627$ \\ 
+    \bottomrule
+  \end{tabular}
+\end{table}
+Some interesting results out of these tables is that, in the full multiple linear regression model, having a dedicated website for the game is associated with an average price increase of $\mathdollar2.16$ (same for the reduced MLR), but having a dedicated support email is associated with an average price decrease of $\mathdollar1.83$ (similar for the reduced MLR) assuming all other predictors remain constant. While it seems counterintuitive that investing resources into a dedicated support email is associated with an average decrease in price, there could be other predictors that we are not modelling that could lead to such a phenomenon. Meanwhile, each supported language is associated with an average price increase of $\mathdollar0.02$ while each full audio language is associated with an average price decrease of $\mathdollar0.02$ (assuming all other predictors remain constant). Since the coefficient is very small, this could be due to the noise of the data or due to other predictors that are not present in the dataset. A game being functional on macOS is associated with an average price increase in both models while a game being functional on Linux is associated with an average price decrease in both models. This signals that there could be potential development barriers to releasing a game that is compatible with Linux. 
+
+In terms of comparing with other models, it is clear that there seems to be some semblance of non-linearity and possibly some interaction effects underlying the true relationship between video game prices and the variables that we considered. This is particularly visible with how more flexible methods such as random forests and bagging significantly outperform the multiple linear regressions, ridge regression, and LASSO regression. However, the mentioned regression methods are more interpretable than the random forest method, so it may be difficult for managers to make adjustments to the game when it is difficult to judge what exactly influences the price of a game. This lack of interpretabiliy also leads us to examine the limitations of our analysis. 
+\subsection{Limitations}
+We address four main limitations of our models and methodology. The most obvious limitation is the predictive ability of the models. While an RMSE of $\mathdollar6.84$ for the random forest model is less than one standard deviation, it is noteworthy that an error of $\mathdollar6.84$ is significant in the video game scene. This is especially true for smaller studios who may want to jumpstart their business with a game that is at an accessible price for a wide audience. In this scenario, a $\mathdollar6.84$ is significant because it is a much larger percentage of a tentative price developers may consider. Note that this is not as much of an issue for more premium games (although even at $\mathdollar100$, $\mathdollar6.84$ is almost $7\%$). Regardless, the RMSE the best model produces may not be acceptable to practical applications. This could be due to lack of proper data, or simply that the models are not flexible enough to accurately fit the data. If the latter case is the true limitation, then fitting a deeper neural network or exploring flexible alternative non-deep-learning techniques may be fruitful. However, if the former is the true barrier, then the issue is more closely related to the data itself. For this case, it would be pertinent to collect more relevant data. Of course, the true issue could be a mix of both problems, in which we could address those using the methods we just mentioned since they are not mutually exclusive. The second limitation is that prices are heavily right-skewed and are prone to discrete spikes at certain price points (e.g., $\mathdollar9.99$, $\mathdollar19.99$, etc.) as mentioned in \textbf{Section 4}. This conflicts with the models which will not cluster around these price points because they are making continuous predictions. Even beyond our modeling, as seen in Figure 2, the clustering still occurs when the prices undergo a logarithm transformation. Thus, it is clear that more advanced methods are needed to properly address this issue. One method could be changing the problem to a classification problem and instead of making continuous regression predictions, we could me classifying games into price ranges (or into particularly common prices). The third limitation is the dataset does not contain many drivers of video game pricing. Some much-appreciated data would include development budget, developer prestige in the broader gaming world, marketing/advertisement budget, and intellectual property recognition. Many of these factors would more appropriate to predict launch prices than the ones mentioned in the dataset, many of which were metrics only available after launch. The final limitation is the fact that every category and genre is treated equally regardless of how niche it is. For example, regardless of how popular a genre is, it is treated the same as a niche genre and there is no ``popularity factor'' that scales a game's price based on how popular the respective genre is. While it is unclear whether or not the popularity of a genre or category influences the price of a game, it is factor that is not accounted for this in analysis. Overall, although the results of some of the fitted models may look good when isolated from the broader context of the video game marketplace, there are still a few critical limitations.  
+
+\section{Conclusion}
+This report formulated the prediction of paid Steam video games prices as a regression problem where only pre-launch data is used. By encoding the multi-label genres and categories as binary categorical predictors, conducting parameter tuning via cross-validation, and model selection, we have a rigorous benchmark for the employed models. The results demonstrate that random forests achieves the strongest predictive performance with a test RMSE of $\mathdollar6.84$ and test MAE of $\mathdollar4.36$, which is a substantial improvement of the null model and the more interpretable models such as multiple linear regression, ridge regression, and LASSO regression. However, an average error of $\mathdollar6.84$ is significant on Steam. Future work into this problem could include extra elements such as a framework to handle free-to-play games, factoring in publisher reputation, and weighting genres and categories based on their popularity. This further work would hopefully reduce the unexplained pricing variance and increase the practical utility for such a model to provide a fair price of a game.   
+
+\section{Declaration of Generative AI Use}
+Generative AI (specifically Google Gemini) was used for Python code generation in the accompanying Jupyter Notebook, assist with code debugging, and assist with performance issues when fitting the various models. Specifically, Gemini was used to help construct the neural network, handle reducing the runtime of fitting the tree-based methods and the neural network, debug syntax and type errors in Python, and helped format the tables in LaTeX. 
+\section{Data Availability Statement}
+The dataset and the accompanying documentation are available at the following URL: \newline \href{https://www.kaggle.com/datasets/hubertsidorowicz/steam-games-dataset-daily-updates
+}{https://www.kaggle.com/datasets/hubertsidorowicz/steam-games-dataset-daily-updates}
+\section{References}
+James, G., Witten, D., Hastie, T., Tibshirani, R., and Taylor, J. (2023), An Introduction to Statistical Learning with Applications in Python, Cham: Springer. \href{https://doi.org/10.1007/978-3-031-38747-0}{https://doi.org/10.1007/978-3-031-38747-0}
+
+Sidorowicz, H. (2026), ``Steam Games Dataset All Games''. \href{
+	https://www.kaggle.com/datasets/hubertsidorowicz/steam-games-dataset-daily-updates
+}{https://www.kaggle.com/datasets/\newline hubertsidorowicz/steam-games-dataset-daily-updates}
+\end{document}
